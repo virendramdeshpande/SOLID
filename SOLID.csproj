@@ -11,8 +11,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Customer.Contracts\Customer.Contracts.csproj" />
+    <ProjectReference Include="..\Customer.CommandHandlers\Customer.CommandHandlers.csproj" />
+    <ProjectReference Include="..\Customer.Command\Customer.Contract.csproj" />
     <ProjectReference Include="..\Customer.QueryHandler\Customer.QueryHandler.csproj" />
+    <ProjectReference Include="..\Employee.Contracts\Employee.Contracts.csproj" />
+    <ProjectReference Include="..\Employee.QueryHandlers\Employee.QueryHandlers.csproj" />
+    <ProjectReference Include="..\SOLID.Framwork\SOLID.Framwork.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Customer.CommandHandlers\" />
+    <Folder Include="Employee.QueryHandlers\bin\" />
   </ItemGroup>
 
 </Project>

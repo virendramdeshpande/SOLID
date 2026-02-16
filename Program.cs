@@ -1,22 +1,24 @@
-using CQRS.FrameWork;
-using Customer.Contracts;
+
 using Customer.QueryHandler;
+using Employee.Contracts;
+using Employee.QueryHandlers;
 using Microsoft.EntityFrameworkCore;
-using Respositories;
-using Respositories.Models;
-using System.Reflection;
+using Repositories.Models;
+using SOLID.Framwork;
+
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(
-    typeof(ICustomerRepo).Assembly,
-    typeof(CustomerQueryHandler).Assembly,
-    typeof(CustomerQuery).Assembly,    
-    typeof(ResultOf).Assembly
+    typeof(NorthwindContext).Assembly,
+    typeof(CustomerQueryHandle).Assembly,
+     typeof(EmployeeQuery).Assembly,
+      typeof(EmployeeQueryHandle).Assembly,
+    typeof(Result<>).Assembly
 
 
     ));
-builder.Services.AddScoped<ICustomerRepo, CustomerRepository>();
-builder.Services.AddDbContext<NorthWindContext>(options =>
+//builder.Services.AddScoped<ICustomerRepo, CustomerRepository>();
+builder.Services.AddDbContext<NorthwindContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 // Add services to the container.
 builder.Services.AddControllersWithViews();

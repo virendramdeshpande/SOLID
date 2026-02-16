@@ -1,9 +1,12 @@
-using Customer.Contracts;
+using Customer.Command;
+using Employee.Contracts;
 using MediatR;
-using Microsoft.AspNetCore.Components.Forms;
+
 using Microsoft.AspNetCore.Mvc;
+using SOLID.Framwork;
 using SOLID.Models;
 using System.Diagnostics;
+
 
 namespace SOLID.Controllers
 {
@@ -19,12 +22,32 @@ namespace SOLID.Controllers
         }     
 
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var query = new CustomerQuery { CustId = "ALFKI" };
-            var product = _mediator.Send(query);
+            //var query = new CustomerQuery { CustId = "ALFKI" };
+            //Result<CustomerResult> result = await  _mediator.Send(query) ;
+            //if(result.isSuccessful)
+            //{
+            //    return View(result.data);
+            //}
+            //else            {
+            //    _logger.LogError(result.exception, "Error occurred while fetching customer data.");
+            //    return View("Error");
+            //}
+
+            var query = new EmployeeQuery { CustId = "ALFKI" };
+            Result<EmployeeResult> result = await _mediator.Send(query);
+            if (result.isSuccessful)
+            {
+                return View(result.data);
+            }
+            else
+            {
+                _logger.LogError(result.exception, "Error occurred while fetching customer data.");
+                return View("Error");
+            }
             //return Ok(product);
-            return View(product);
+
         }
 
         public IActionResult Privacy()
